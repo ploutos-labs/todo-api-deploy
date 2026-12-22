@@ -4,3 +4,10 @@ kind: Kustomization
 namespace: staging
 resources:
   - ../../base
+
+replicas:
+  - name: td-api-dep
+    count: 2
+
+patches:
+  - path: staging-resources-patch.yaml

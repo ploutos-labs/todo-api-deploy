@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: td-api
+  name: td-api-dep
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: td-api
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: td-api
+    spec:
+      containers:
+      - image: gdylan/td-api:v1
+        name: td-api
+        ports:
+        - containerPort: 8000
+        resources: {}
+status: {}

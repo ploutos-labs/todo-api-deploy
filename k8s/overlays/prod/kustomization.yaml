@@ -4,3 +4,10 @@ kind: Kustomization
 namespace: prod
 resources:
   - ../../base
+
+replicas:
+  - name: td-api-dep
+    count: 5
+
+patches:
+  - path: prod-resources-patch.yaml

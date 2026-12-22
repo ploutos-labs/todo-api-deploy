@@ -4,3 +4,10 @@ kind: Kustomization
 namespace: dev
 resources:
   - ../../base
+
+replicas:
+  - name: td-api-dep
+    count: 1
+
+patches:
+  - path: dev-resources-patch.yaml

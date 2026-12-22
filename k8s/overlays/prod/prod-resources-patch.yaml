@@ -1,0 +1,17 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: td-api-dep
+spec:
+  replicas: 5
+  template:
+    spec:
+      containers:
+        - name: td-api
+          resources:
+            requests:
+              cpu: "0.25"
+              memory: "300Mi"
+            limits:
+              cpu: "1"
+              memory: "1024Mi"
